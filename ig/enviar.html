@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Enviar video</title>
+<body style="font-family:sans-serif;padding:20px">Carregando video...
+<script>
+(async()=>{
+  const f=new URLSearchParams(location.search).get('f');
+  if(!/^v[12]\/[a-z0-9-]+\.mp4$/.test(f||'')){document.body.textContent='arquivo invalido';return;}
+  const r=await fetch(f); const b=await r.blob();
+  if(!window.opener){document.body.textContent='sem janela de origem';return;}
+  window.opener.postMessage({atlasVideo:true,name:f.split('/')[1],blob:b},'https://business.facebook.com');
+  document.body.textContent='Enviado ('+b.size+' bytes). Pode fechar.';
+  setTimeout(()=>window.close(),1500);
+})();
+</script>
